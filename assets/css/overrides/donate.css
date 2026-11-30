@@ -50,24 +50,11 @@ html body .openms-lib-page--donate .openms-lib-resources__item-icon .svg-inline-
   fill: currentColor !important;
 }
 
-/* "Make a donation" is a form section, which on every page (Research
-   partnerships, Fellowship, Contact) has a centred head — the eyebrow was
-   the only piece left-aligned, sitting off to the side of the centred title. */
-html body .openms-lib-page--donate #donate-form .openms-lib-resources__eyebrow {
-  text-align: center;
-  justify-self: center;
-  justify-content: center;
-}
 
 html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
   align-items: stretch;
 }
 
-/* Tax-deductibility line: fine print under the main notice. */
-html body .openms-lib-page--donate .donate-application__note .donate-page__tax-note {
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
 
 /* Stacked (single-column) cards: size to their content instead of the tall
    equal-card minimum height the shared resource card carries. */
@@ -90,5 +77,184 @@ html body .openms-lib-page--donate .donate-application__note .donate-page__tax-n
     flex: 0 0 auto !important;
     min-height: 0 !important;
     height: auto !important;
+  }
+}
+
+/* ---------- Donation block ("Free to use. Not free to make.") ----------
+   Two columns: the story on the left (left-aligned, comfortable line
+   length, first paragraph larger), the donate card on the right (button,
+   short points, tax note, sponsorship link). The card is as tall as the
+   story, with the sponsorship line at its bottom. Below 900px the card comes
+   after the story. */
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: stretch;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__story {
+  max-width: 38rem;
+  text-align: left;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__eyebrow,
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__title {
+  text-align: left;
+  justify-content: flex-start;
+  justify-self: start;
+  margin-inline: 0;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__title {
+  margin-bottom: 1.25rem;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__body p {
+  margin: 0 0 1rem;
+  font-size: var(--openms-body-size);
+  line-height: 1.7;
+  color: var(--pro-text-muted);
+  text-align: left;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* First paragraph: the lead. */
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__body p:first-child {
+  font-size: calc(var(--openms-body-size) * 1.15);
+  line-height: 1.6;
+  color: var(--openms-navy);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--pro-line);
+  border-top: 4px solid var(--openms-blue);
+  border-radius: var(--pro-radius);
+  background: var(--openms-white);
+  box-shadow: 0 18px 40px -24px rgba(var(--openms-blue-rgb), 0.35);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(var(--openms-blue-rgb), 0.1);
+  color: var(--openms-blue);
+  font-size: 1.1rem;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-icon :is(svg, path) {
+  color: var(--openms-blue) !important;
+  fill: currentColor !important;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-title {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--openms-navy);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-text {
+  margin: 0;
+  font-size: var(--openms-body-size);
+  line-height: 1.55;
+  color: var(--pro-text-muted);
+}
+
+/* Full-width, taller button: the one thing to do here. */
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__button {
+  width: 100%;
+  min-height: 3.25rem;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__points {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__point {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--openms-navy);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__point-icon {
+  flex: 0 0 auto;
+  color: var(--openms-blue);
+  font-size: 0.8rem;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__point-icon :is(svg, path) {
+  color: var(--openms-blue) !important;
+  fill: currentColor !important;
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__tax {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(var(--openms-dark-rgb), 0.62);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__sponsor,
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__sponsor p,
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__pending {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--pro-text-muted);
+}
+
+/* The sponsorship line sits at the bottom of the card. */
+:is(html, #donate-give) body .openms-lib-page--donate .donate-give__sponsor {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pro-line);
+}
+
+:is(html, #donate-give) body .openms-lib-page--donate :is(.donate-give__sponsor, .donate-give__pending) a {
+  color: var(--openms-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 900px) {
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__story {
+    max-width: none;
   }
 }

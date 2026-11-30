@@ -8,7 +8,7 @@ The **Donate** page (**https://openms.de/donate/**) collects gifts through **Zef
 
 ![The Make a donation block, which currently says the link is not working yet](../../common-tasks-screenshot-images/configure-donate-zeffy/1-form-block.png)
 
-1. This message is shown **until** a Zeffy address is added. After you add it, it is replaced by the donation form.
+1. This message is shown **until** a Zeffy address is added. After you add it, it is replaced by a **Donate** button that opens the Zeffy donation form in a pop-up.
 
 ## Step by step
 
@@ -32,7 +32,7 @@ The **Donate** page (**https://openms.de/donate/**) collects gifts through **Zef
 
 | Number | Line | What to do |
 |:--:|------|-----------|
-| 1 | `zeffyEmbedUrl:` | Paste the **embed address** from Zeffy. The form then appears on the Donate page itself. **Use this one.** |
+| 1 | `zeffyEmbedUrl:` | Paste the **embed address** from Zeffy. The Donate page then shows a **Donate** button that opens the form in a pop-up, without leaving the page. **Use this one.** (The website adds `?modal=true` itself: do not add it.) |
 | 2 | `zeffyFormUrl:` | **Optional.** Only if you prefer a button that opens Zeffy in a new tab. It is used only when `zeffyEmbedUrl` is empty. |
 
 **Before**
@@ -55,12 +55,13 @@ Only addresses that start with `https://www.zeffy.com/` are accepted. Anything e
 
 ### Step 4 – Check the preview
 
-Open the **Deploy Preview**, add **/donate/** to the address and scroll to **Make a donation**.
+Open the **Deploy Preview**, add **/donate/** to the address and scroll to the donation block (**Free to use. Not free to make.**).
 
-- [ ] The Zeffy form is shown (not the grey message).
+- [ ] A **Donate** button is shown (not the grey message).
+- [ ] Clicking **Donate** opens the Zeffy form in a pop-up.
 - [ ] The **Make a donation** button at the top of the page jumps to it.
 
-Please **do not make a real test donation**. Just check that the form loads.
+Please **do not make a real test donation**. Just check that the form opens.
 
 ## Common mistakes
 
@@ -68,7 +69,7 @@ Please **do not make a real test donation**. Just check that the form loads.
 |-----------------|---------------|
 | The grey "not working yet" message is still there | The address is empty, has a typo, or does not start with `https://www.zeffy.com/`. |
 | The preview says **Failed** | The quotes are missing. Keep a `"` on each side of the address. |
-| The form is cut off | Tell the web team. The height is set in the layout, not in `config.yaml`. |
+| **Donate** does nothing | The Zeffy script did not load (for example, blocked by an ad blocker). Try another browser, or tell the web team. |
 
 ## Related guides
 

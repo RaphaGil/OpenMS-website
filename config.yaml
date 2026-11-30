@@ -512,6 +512,31 @@ languages:
         taxNote: >-
           OpenMS Inc. is a U.S. 501(c)(3) public charity. Donations may be
           tax-deductible for U.S. donors where permitted by law.
+        # Donation block, left side: small label, title and text (same as the
+        # Zeffy form; leave a blank line between paragraphs). The first
+        # paragraph is shown a little larger.
+        formEyebrow: Donate
+        formTitle: Free to use. Not free to make.
+        formBody: |-
+          OpenMS has been free for over 20 years, and it always will be. If it has saved you time, helped with a paper or rescued a pipeline at 2am, a donation of any size is a great way to say thank you to the core contributors who keep it running smoothly for you.
+
+          Behind every release is a lot of extra work that often goes unseen: fixing bugs, reviewing code, writing documentation and helping new users find their way. Supporting OpenMS is a way of recognizing that work.
+
+          Your gift supports the core library and tools, the documentation, and the workshops and meetups that keep the community growing.
+        # The donate card next to the text: title, an optional short line
+        # (cardText; empty keeps the card as tall as the text), the button
+        # that opens the Zeffy pop-up, a few short points, then taxNote and
+        # sponsorNote.
+        cardTitle: Make a gift
+        cardText: ""
+        buttonText: Donate
+        cardPoints:
+          - 100% of your gift goes to our work
+          - Secure payment with Zeffy
+          - One-time or monthly
+        sponsorNote: >-
+          Supporting OpenMS through your lab or company? Check out our
+          [sponsorship program](/sponsor-us/).
         # Zeffy form address from Zeffy "Embed your form on your site"
         # (starts with https://www.zeffy.com/embed/donation-form/)
         zeffyEmbedUrl: "https://www.zeffy.com/embed/donation-form/free-to-use-not-free-to-make"
