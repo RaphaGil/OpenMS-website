@@ -125,13 +125,22 @@ html body .news-pager .openms-lib-btn.news-pager__btn:disabled {
    The news pages ended at different distances from the footer: 68px under
    the pager (42px on phones), 0px when a year is selected (no pager, so the
    last card touched the footer), and 118px under an article. Every news page
-   now ends 2rem above the footer. */
+   now ends 2rem above the footer.
+   The pager keeps 0.75rem of room under the Newer / Older buttons: the
+   section around it hides anything that sticks out, and without that room
+   the bottom of the buttons' hover glow was cut off. The page's bottom
+   padding is 0.75rem smaller, so the distance to the footer stays 2rem. */
 :is(html, #news-bottom) body .openms-lib-page--news:not(.openms-lib-page--news-article) .news-pager {
   margin-bottom: 0 !important;
+  padding-bottom: 0.75rem !important;
 }
 
 :is(html, #news-bottom) body .openms-lib-page--news:not(.openms-lib-page--news-article) .openms-lib-page__body {
   padding-bottom: 2rem !important;
+}
+
+:is(html, #news-bottom) body .openms-lib-page--news:not(.openms-lib-page--news-article):has(.news-pager) .openms-lib-page__body {
+  padding-bottom: 1.25rem !important;
 }
 
 :is(html, #news-bottom) body .openms-lib-page--news-article .news-story {
