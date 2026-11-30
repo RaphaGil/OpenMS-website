@@ -1345,3 +1345,20 @@ html body #for-developers#for-developers.openms-lib-developers--grouped .openms-
 :is(html, #dev-arrow-own#dev-arrow-own#dev-arrow-own) body #for-developers .openms-lib-developers__card .openms-lib-developers__card-link:is(:hover, :focus-visible) > span[aria-hidden="true"] {
   transform: translateX(3px) !important;
 }
+
+/* "Reviewing Pull Requests" card: when the card is narrow, the "open PRs"
+   badge sits on its own line ABOVE the title. Side by side, it squeezed the
+   title into broken words ("REVIEW / ING / PULL / REQUE / STS"). The switch
+   follows the card's own width, so it works in every grid layout. */
+:is(html, #dev-review-badge) body #for-developers .openms-lib-developers__card--review .openms-lib-developers__card-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 24rem) {
+  :is(html, #dev-review-badge#dev-review-badge) body #for-developers#for-developers .openms-lib-developers__card--review .openms-lib-developers__card-title-row {
+    flex-direction: column-reverse !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+  }
+}
