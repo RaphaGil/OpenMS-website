@@ -91,7 +91,7 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
   grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: stretch;
-  max-width: 68rem;
+  max-width: none;
   margin-inline: auto;
 }
 
@@ -256,5 +256,58 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
 
   :is(html, #donate-give) body .openms-lib-page--donate .donate-give__story {
     max-width: none;
+  }
+}
+
+/* Big screens (1400px and up): the block lines up with the page container
+   like the "Where your gift goes" cards above (story flush left, card flush
+   right) instead of floating in a narrow centred box. The text grows a
+   little but its lines stay readable (about 75 characters), and the card
+   gets a little wider. */
+@media (min-width: 1400px) {
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__inner {
+    grid-template-columns: minmax(0, 44rem) clamp(24rem, 31vw, 32rem);
+    justify-content: space-between;
+    gap: clamp(3rem, 6vw, 8rem);
+    max-width: none;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__story {
+    max-width: 44rem;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__body p {
+    font-size: clamp(1rem, 0.55rem + 0.55vw, 1.125rem);
+    line-height: 1.75;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__body p:first-child {
+    font-size: clamp(1.15rem, 0.6rem + 0.7vw, 1.35rem);
+    line-height: 1.6;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__card {
+    padding: clamp(1.75rem, 2vw, 2.25rem);
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-title {
+    font-size: clamp(1.45rem, 1.2vw + 0.5rem, 1.75rem);
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__button {
+    min-height: 3.5rem;
+    font-size: 1.1rem;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__point {
+    font-size: 1rem;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__tax {
+    font-size: 0.85rem;
+  }
+
+  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__sponsor {
+    font-size: 0.95rem;
   }
 }

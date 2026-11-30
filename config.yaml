@@ -524,8 +524,8 @@ languages:
 
           Your gift supports the core library and tools, the documentation, and the workshops and meetups that keep the community growing.
         # The donate card next to the text: title, an optional short line
-        # (cardText; empty keeps the card as tall as the text), the button
-        # that opens the Zeffy pop-up, a few short points, then taxNote and
+        # (cardText; empty keeps the card as tall as the text), a few short
+        # points, the button that opens the Zeffy pop-up, then taxNote and
         # sponsorNote.
         cardTitle: Make a gift
         cardText: ""

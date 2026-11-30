@@ -96,6 +96,13 @@
           <p class="donate-give__card-text">{{ . }}</p>
           {{- end }}
 
+          {{- with $cardPoints }}
+          <ul class="donate-give__points" role="list">
+            {{- range . }}
+            <li class="donate-give__point"><span class="donate-give__point-icon" aria-hidden="true"><i class="fas fa-check"></i></span><span>{{ . }}</span></li>
+            {{- end }}
+          </ul>
+          {{- end }}
           {{- if $hasZeffyEmbed -}}
           {{- /* Zeffy's pop-up form: embed-form-script.min.js opens the form in
                  a pop-up when a button with a zeffy-form-link is clicked. The
@@ -126,13 +133,6 @@
           </p>
           {{- end }}
 
-          {{- with $cardPoints }}
-          <ul class="donate-give__points" role="list">
-            {{- range . }}
-            <li class="donate-give__point"><span class="donate-give__point-icon" aria-hidden="true"><i class="fas fa-check"></i></span><span>{{ . }}</span></li>
-            {{- end }}
-          </ul>
-          {{- end }}
 
           <p class="donate-give__tax">{{ $taxNote }}</p>
 
