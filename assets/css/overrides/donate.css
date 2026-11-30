@@ -182,12 +182,11 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
   color: var(--pro-text-muted);
 }
 
-/* Full-width, taller button: the one thing to do here. */
+/* Donate button: the site's standard primary button (same size as
+   "Make a donation" at the top), on the left like the text. */
 :is(html, #donate-give) body .openms-lib-page--donate .donate-give__button {
-  width: 100%;
-  min-height: 3.25rem;
-  justify-content: center;
-  font-size: 1.05rem;
+  align-self: flex-start;
+  margin-block: 0.25rem;
 }
 
 :is(html, #donate-give) body .openms-lib-page--donate .donate-give__points {
@@ -292,11 +291,6 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
 
   :is(html, #donate-give) body .openms-lib-page--donate .donate-give__card-title {
     font-size: clamp(1.45rem, 1.2vw + 0.5rem, 1.75rem);
-  }
-
-  :is(html, #donate-give) body .openms-lib-page--donate .donate-give__button {
-    min-height: 3.5rem;
-    font-size: 1.1rem;
   }
 
   :is(html, #donate-give) body .openms-lib-page--donate .donate-give__point {
