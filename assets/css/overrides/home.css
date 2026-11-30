@@ -1035,12 +1035,12 @@ html body .home-page__block--overview .keyfeatures-modern--home .keyfeatures-mod
 }
 
 /* Homepage Upcoming events / Latest news — "View all →" sits level with the
-   title (centred on the title line) at every screen size. Two IDs outrank the
-   phone, tablet and laptop rules that put it on the baseline, top or bottom.
-   The theme's 15px space above every h2 moves onto the header row, so the
-   title's text (not its box) is what the link is centred on. */
+   title: the bottoms of both texts on the same line (shared baseline) at
+   every screen size. Two IDs outrank the phone, tablet and laptop rules that
+   put it at the top or bottom. The theme's 15px space above every h2 moves
+   onto the header row. */
 :is(html, #view-all-level#view-all-level) body .home-page .community-news-events__column .community-news-events__column-header {
-  align-items: center !important;
+  align-items: baseline !important;
   padding-top: 15px !important;
 }
 
@@ -1049,7 +1049,7 @@ html body .home-page__block--overview .keyfeatures-modern--home .keyfeatures-mod
 }
 
 :is(html, #view-all-level#view-all-level) body .home-page .community-news-events__column .community-news-events__column-header > a.community-news-events__view-all {
-  align-self: center !important;
+  align-self: baseline !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
@@ -1414,6 +1414,15 @@ html body .home-page__block--overview .keyfeatures-modern--home .keyfeatures-mod
   overflow-wrap: normal !important;
   word-break: normal !important;
   hyphens: manual !important;
+}
+
+/* Tag pill level with the title (title left, tag right): the theme gives
+   the title 10px of padding above its text, so the tag gets the same. Not on
+   narrow cards, where the tag sits above the title instead. */
+@container (width > 26rem) {
+  :is(html, #keyfeature-tag#keyfeature-tag) body .home-page__block--overview .keyfeatures-modern--home .keyfeatures-modern__topic-head {
+    padding-top: 10px !important;
+  }
 }
 
 /* ---------- Home: Featured Apps cards ----------
