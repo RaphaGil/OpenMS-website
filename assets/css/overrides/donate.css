@@ -305,3 +305,19 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
     font-size: 0.95rem;
   }
 }
+
+/* Zeffy donation pop-up. Zeffy's script adds a fixed box that always covers
+   80% x 90% of the window (inset: 5% 10%), with the form at its top and a
+   large empty area below. Make the box form-sized and centre it in the
+   window. Zeffy sets these as inline styles, hence !important; it still
+   shows and hides the box itself (display / opacity are left alone). The
+   form scrolls inside the box if a later step is taller. */
+body > div:has(> iframe[src*="zeffy.com/embed/donation-form"]) {
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%);
+  width: min(38rem, calc(100vw - 2rem)) !important;
+  height: min(34rem, calc(100dvh - 2rem)) !important;
+  border-radius: var(--pro-radius, 12px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(var(--openms-dark-rgb, 35, 31, 32), 0.45);
+}
