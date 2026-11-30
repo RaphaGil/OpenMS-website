@@ -259,16 +259,16 @@ html body .openms-lib-page--donate #donate-impact .openms-lib-resources__inner {
   }
 }
 
-/* Big screens (1400px and up): the block lines up with the page container
-   like the "Where your gift goes" cards above (story flush left, card flush
-   right) instead of floating in a narrow centred box. The text grows a
+/* Big screens (1400px and up): the story starts on the page container's
+   left edge, like the "Where your gift goes" cards above, and the card
+   follows it after a set gap (not pushed to the far right). The text grows a
    little but its lines stay readable (about 75 characters), and the card
    gets a little wider. */
 @media (min-width: 1400px) {
   :is(html, #donate-give) body .openms-lib-page--donate .donate-give__inner {
     grid-template-columns: minmax(0, 44rem) clamp(24rem, 31vw, 32rem);
-    justify-content: space-between;
-    gap: clamp(3rem, 6vw, 8rem);
+    justify-content: start;
+    column-gap: clamp(4rem, 9vw, 12rem) !important;
     max-width: none;
   }
 
